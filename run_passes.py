@@ -18,9 +18,8 @@ with ctx:
 
     # 3. Create a PassManager and add passes
     # We use "cse" to remove the redundant add and "canonicalize" for general cleanup
-    pm = PassManager.parse("builtin.module(cse,canonicalize)")
-
-    pm.add()
+    # We nest arc-allocate-state inside arc.model
+    pm = PassManager.parse("builtin.module(cse,canonicalize,arc.model(arc-allocate-state))")
 
     # 4. Run the passes
     pm.run(mod.operation)

@@ -2,15 +2,39 @@
 
 Examples and reproductions for CIRCT Python bindings.
 
-Useful commands:
+## Running with Python 3.14t (Free-Threaded)
 
-```
+The CIRCT Python bindings in this environment are built for Python 3.14t. Use the following command to run scripts:
+
+```powershell
+# Set PYTHONPATH to include the CIRCT and MLIR build directories
+$env:PYTHONPATH = "C:\Users\Matt\Projects\vctx\circt\build\tools\circt\python_packages\circt_core;C:\Users\Matt\Projects\vctx\circt\build\tools\mlir\python_packages\mlir_core"
+
+# Run with Python 3.14t and GIL disabled
 py -3.14t -X gil=0 run_passes.py
-circt-opt.exe --list-passes
-circt-opt.exe --show-dialects   
+```
+
+## Using `circt-opt`
+
+You can run the `arc-allocate-state` pass directly on MLIR files:
+
+```powershell
+C:\Users\Matt\Projects\vctx\circt\build\bin\circt-opt.exe --arc-allocate-state arc_repro.mlir
+```
+
+## Important Notes
+
+### Pass Nesting
+Some passes, like `arc-allocate-state`, are restricted to specific operations (e.g., `arc.model`). When using the Python `PassManager`, you must nest these passes correctly:
+
+```python
+# Correct nesting for arc-allocate-state
+pm = PassManager.parse("builtin.module(arc.model(arc-allocate-state))")
 ```
 
 ## Contents
 
-- `repro.mlir`: A sample MLIR file.
-- `run_passes.py`: Python script to run passes using CIRCT bindings.
+- `repro.mlir`: A sample HW/Comb MLIR file.
+- `arc_repro.mlir`: A sample Arc dialect MLIR file.
+- `run_passes.py`: Python script to run general passes (CSE, Canonicalize).
+- `run_arc_pass.py`: Python script specifically for Arc dialect state allocation.
