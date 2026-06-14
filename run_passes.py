@@ -20,6 +20,8 @@ with ctx:
     # We use "cse" to remove the redundant add and "canonicalize" for general cleanup
     pm = PassManager.parse("builtin.module(cse,canonicalize)")
 
+    pm.add()
+
     # 4. Run the passes
     pm.run(mod.operation)
 
