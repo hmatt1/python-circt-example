@@ -14,6 +14,18 @@ $env:PYTHONPATH = "C:\Users\Matt\Projects\vctx\circt\build\tools\circt\python_pa
 py -3.14t -X gil=0 run_passes.py
 ```
 
+### Running Arc Passes
+
+To run the Arc-specific optimization passes:
+
+```powershell
+# Set PYTHONPATH (if not already set)
+$env:PYTHONPATH = "C:\Users\Matt\Projects\vctx\circt\build\tools\circt\python_packages\circt_core;C:\Users\Matt\Projects\vctx\circt\build\tools\mlir\python_packages\mlir_core"
+
+# Run the Arc pass script
+py -3.14t -X gil=0 run_arc_passes.py
+```
+
 ## Using `circt-opt`
 
 You can run the `arc-allocate-state` pass directly on MLIR files:
@@ -37,4 +49,4 @@ pm = PassManager.parse("builtin.module(arc.model(arc-allocate-state))")
 - `repro.mlir`: A sample HW/Comb MLIR file.
 - `arc_repro.mlir`: A sample Arc dialect MLIR file.
 - `run_passes.py`: Python script to run general passes (CSE, Canonicalize).
-- `run_arc_pass.py`: Python script specifically for Arc dialect state allocation.
+- `run_arc_passes.py`: Python script specifically for Arc dialect state allocation.
